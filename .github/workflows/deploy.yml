@@ -61,8 +61,10 @@ jobs:
           chmod 600 "$HOME/.ssh/deploy_key"
           printf '%s\n' "$KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/known_hosts"
-          # The server's stored GHCR login can expire; vps-app-update logs in
-          # with this run's short-lived token (stdin) before it pulls.
+          # The app's own login lives in /etc/email-api/registry-auth (root,
+          # 700), because a login in root's docker config is overwritten by
+          # every foreign deploy and expires. vps-app-update uses it for the
+          # pull and falls back to this run's short-lived token on stdin.
           printf '%s\n%s\n' "$REGISTRY_USER" "$REGISTRY_TOKEN" | ssh \
             -i "$HOME/.ssh/deploy_key" \
             -o IdentitiesOnly=yes \
