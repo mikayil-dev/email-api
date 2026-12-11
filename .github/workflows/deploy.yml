@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # Lets the same build-and-deploy run be started by hand, e.g. to re-run a
+  # deploy whose image is already built.
+  workflow_dispatch:
 
 permissions:
   contents: read
