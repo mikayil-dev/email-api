@@ -1,6 +1,6 @@
 import type { ContactFormData } from "./mailer";
 
-import { contactFormKinds } from "./mailer";
+import { contactFormKinds, referralLabels } from "./mailer";
 
 function isStringWithin(
   value: unknown,
@@ -29,6 +29,9 @@ export function validateContactFormData(
     (value.phone === undefined || isStringWithin(value.phone, 0, 80)) &&
     (value.website === undefined || typeof value.website === "string") &&
     (value.kind === undefined ||
-      contactFormKinds.some((kind) => kind === value.kind))
+      contactFormKinds.some((kind) => kind === value.kind)) &&
+    (value.referral === undefined ||
+      (typeof value.referral === "string" &&
+        Object.hasOwn(referralLabels, value.referral)))
   );
 }

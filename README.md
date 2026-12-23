@@ -109,7 +109,13 @@ Restart the service afterwards (`docker compose restart email-api`).
 
 `name`, `email`, and `message` are required. `phone` is optional. `kind` is
 optional, `"contact"` (default) or `"feedback"`, and sets the subject tag
-(`[Contact]` or `[Feedback]`). A successful request returns `{ "success": true }`.
+(`[Contact]` or `[Feedback]`). A successful request returns
+`{ "success": true }`.
+
+`referral` is optional too: how the visitor found the site. It accepts only
+`suchmaschine`, `linkedin`, `ratgeber`, `empfehlung`, `ki-assistent` and
+`sonstiges`; any other value is a `400`. The mail shows its label
+(`Gefunden über: …`).
 
 `GET /healthz` returns service status and the number of allowed origins.
 
